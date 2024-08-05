@@ -12,7 +12,7 @@ public class JdbcHelper {
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
             String url = "jdbc:sqlserver://localhost:1433;databaseName=SneakerStore";
             String username = "sa";
-            String pass = "123456";
+            String pass = "123";
             return DriverManager.getConnection(url, username, pass);
         } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();

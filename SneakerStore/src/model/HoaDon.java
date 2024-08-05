@@ -3,22 +3,47 @@ package model;
 public class HoaDon {
 
     private int MaHD;
+    private String tenNV;
     private String NgayTao;
     private double TongTien;
-    private String TrangThai;
+    private boolean TrangThai;
+    private int MaTTKH;
+    private int MaNV;
+    private int MaCTSP;
+    private int tongHH;
 
+    public HoaDon(int tongHH) {
+        this.tongHH = tongHH;
+    }
+
+    public int getTongHH() {
+        return tongHH;
+    }
+
+    public int getMaCTSP() {
+        return MaCTSP;
+    }
+
+    public void setMaCTSP(int MaCTSP) {
+        this.MaCTSP = MaCTSP;
+    }
+
+    public void setTongHH(int tongHH) {
+        this.tongHH = tongHH;
+    }
+    
+    
     public HoaDon() {
     }
 
-    public HoaDon(int MaHD, String NgayTao, double TongTien, String TrangThai) {
+    public HoaDon(int MaHD,String tenNV, String NgayTao, double TongTien, boolean TrangThai, int MaTTKH, int MaNV) {
         this.MaHD = MaHD;
+        this.tenNV=tenNV;
         this.NgayTao = NgayTao;
         this.TongTien = TongTien;
         this.TrangThai = TrangThai;
-    }
-
-    public HoaDon(int MaHD, String NgayTao, String TrangThai) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.MaTTKH = MaTTKH;
+        this.MaNV = MaNV;
     }
 
     public int getMaHD() {
@@ -27,6 +52,14 @@ public class HoaDon {
 
     public void setMaHD(int MaHD) {
         this.MaHD = MaHD;
+    }
+
+    public String getTenNV() {
+        return tenNV;
+    }
+
+    public void setTenNV(String tenNV) {
+        this.tenNV = tenNV;
     }
 
     public String getNgayTao() {
@@ -45,12 +78,28 @@ public class HoaDon {
         this.TongTien = TongTien;
     }
 
-    public String getTrangThai() {
+    public boolean getTrangThai() {
         return TrangThai;
     }
 
-    public void setTrangThai(String TrangThai) {
+    public void setTrangThai(boolean TrangThai) {
         this.TrangThai = TrangThai;
+    }
+
+    public int getMaTTKH() {
+        return MaTTKH;
+    }
+
+    public void setMaTTKH(int MaTTKH) {
+        this.MaTTKH = MaTTKH;
+    }
+
+    public int getMaNV() {
+        return MaNV;
+    }
+
+    public void setMaNV(int MaNV) {
+        this.MaNV = MaNV;
     }
    
 

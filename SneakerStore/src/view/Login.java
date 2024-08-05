@@ -5,21 +5,55 @@
 package view;
 
 import javax.swing.JOptionPane;
-
+import com.microsoft.sqlserver.jdbc.SQLServerException;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import model.NhanVien;
+import repositories.Auth;
+import repositories.MsgBox;
+import service.NhanVienService;
 /**
  *
  * @author ASUS
  */
 public class Login extends javax.swing.JFrame {
-
+private NhanVienService nhanVienService;
     /**
      * Creates new form JFLogin
      */
-    public Login() {
-        initComponents();
-        setLocationRelativeTo(null);
+   public Login() {
+    try {
+        initComponents(); // Khởi tạo các thành phần giao diện
+        this.nhanVienService = new NhanVienService(); // Khởi tạo dịch vụ nhân viên
+        setLocationRelativeTo(null); // Đặt vị trí của cửa sổ ở giữa màn hình
+    } catch (SQLServerException e) {
+        // Xử lý ngoại lệ SQLServerException
+        e.printStackTrace(); // In thông tin lỗi ra màn hình để gỡ lỗi
+    } catch (Exception e) {
+        // Xử lý các ngoại lệ khác
+        e.printStackTrace(); // In thông tin lỗi ra màn hình để gỡ lỗi
     }
+}
 
+private void dangNhap() {
+        String tenDangNhap = txttendangnhap.getText();
+        String matKhau = new String(txtpass.getPassword());
+        NhanVien nv = nhanVienService.selectByTenDangNhap(tenDangNhap);
+        if (nv == null) {
+            MsgBox.alert(this, "Sai tên đăng nhập!");
+        } else if (!matKhau.equals(nv.getMatKhau())) {
+            MsgBox.alert(this, "Sai mật khẩu!");
+        } else if (nv.getTrangThai() == 1) {
+            MsgBox.alert(this, "Tài khoản của bạn đã bị khóa!");
+        } else {
+            Auth.User = nv;
+            Main frameMain = new Main();
+            frameMain.show();
+            dispose();
+            this.dispose();
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -178,18 +212,7 @@ public class Login extends javax.swing.JFrame {
 
     private void bntloginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntloginActionPerformed
         // TODO add your handling code here:
-        if (txttendangnhap.getText().equals("nam")&&txtpass.getText().equals("1234")) {
-            JOptionPane.showMessageDialog(rootPane,"Đăng nhập thành công!");
-            Main ketnoi= new Main();
-            ketnoi.setVisible(true);
-            dispose();
-        } else if (txttendangnhap.getText().equals("")|| txtpass.getText().equals("")) {
-            JOptionPane.showMessageDialog(rootPane, "Nhập thông tin đầy đủ!");
-        }else 
-            JOptionPane.showMessageDialog(rootPane, "Sai tên đăng nhập hoặc mật khẩu");
-        txtpass.setText("");
-        txttendangnhap.setText("");
-
+        dangNhap();
     }//GEN-LAST:event_bntloginActionPerformed
 
     private void btncancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncancelActionPerformed
