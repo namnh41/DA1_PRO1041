@@ -5,120 +5,119 @@ public class ChiTietSanPham {
     private int MaCTSP;
     private int SoLuong;
     private float DonGia;
-    private SanPham MaSP;
-    private ChatLieuDeGiay MaCLDe;
-    private Size MaSize;
-    private MauSac MaMS;
-    private ChatLieuMatGiay MaCL;
+    private int MaSP;
+    private String TenCLDe;
+    private int TenSize;
+    private String TenMS;
+    private String TenCL;
+        private float MucGG;
     private String MoTa;
-    private GiamGia MaGG;
+
+    private String tenSP;
 
     public ChiTietSanPham() {
     }
 
-    public ChiTietSanPham(int MaCTSP, int SoLuong, float DonGia, SanPham MaSP, ChatLieuDeGiay MaCLDe, Size MaSize, MauSac MaMS, ChatLieuMatGiay MaCL, String MoTa, GiamGia MaGG) {
+    public ChiTietSanPham(int MaCTSP, int SoLuong, float DonGia, int MaSP, String TenCLDe, int TenSize, String TenMS, String TenCL, String MoTa, float MucGG, String tenSP) {
         this.MaCTSP = MaCTSP;
         this.SoLuong = SoLuong;
         this.DonGia = DonGia;
         this.MaSP = MaSP;
-        this.MaCLDe = MaCLDe;
-        this.MaSize = MaSize;
-        this.MaMS = MaMS;
-        this.MaCL = MaCL;
+        this.TenCLDe = TenCLDe;
+        this.TenSize = TenSize;
+        this.TenMS = TenMS;
+        this.TenCL = TenCL;
         this.MoTa = MoTa;
-        this.MaGG = MaGG;
+        this.MucGG = MucGG;
+        this.tenSP = tenSP;
     }
 
     public int getMaCTSP() {
         return MaCTSP;
     }
 
-    public int getSoLuong() {
-        return SoLuong;
-    }
-
-    public float getDonGia() {
-        return DonGia;
-    }
-
-    public SanPham getMaSP() {
-        return MaSP;
-    }
-
-    public ChatLieuDeGiay getMaCLDe() {
-        return MaCLDe;
-    }
-
-    public Size getMaSize() {
-        return MaSize;
-    }
-
-    public MauSac getMaMS() {
-        return MaMS;
-    }
-
-    public ChatLieuMatGiay getMaCL() {
-        return MaCL;
-    }
-
-    public String getMoTa() {
-        return MoTa;
-    }
-
-    public GiamGia getMaGG() {
-        return MaGG;
-    }
-
     public void setMaCTSP(int MaCTSP) {
         this.MaCTSP = MaCTSP;
+    }
+
+    public int getSoLuong() {
+        return SoLuong;
     }
 
     public void setSoLuong(int SoLuong) {
         this.SoLuong = SoLuong;
     }
 
+    public float getDonGia() {
+        return DonGia;
+    }
+
     public void setDonGia(float DonGia) {
         this.DonGia = DonGia;
     }
 
-    public void setMaSP(SanPham MaSP) {
+    public int getMaSP() {
+        return MaSP;
+    }
+
+    public void setMaSP(int MaSP) {
         this.MaSP = MaSP;
     }
 
-    public void setMaCLDe(ChatLieuDeGiay MaCLDe) {
-        this.MaCLDe = MaCLDe;
+    public String getTenCLDe() {
+        return TenCLDe;
     }
 
-    public void setMaSize(Size MaSize) {
-        this.MaSize = MaSize;
+    public void setTenCLDe(String TenCLDe) {
+        this.TenCLDe = TenCLDe;
     }
 
-    public void setMaMS(MauSac MaMS) {
-        this.MaMS = MaMS;
+    public int getTenSize() {
+        return TenSize;
     }
 
-    public void setMaCL(ChatLieuMatGiay MaCL) {
-        this.MaCL = MaCL;
+    public void setTenSize(int TenSize) {
+        this.TenSize = TenSize;
+    }
+
+    public String getTenMS() {
+        return TenMS;
+    }
+
+    public void setTenMS(String TenMS) {
+        this.TenMS = TenMS;
+    }
+
+    public String getTenCL() {
+        return TenCL;
+    }
+
+    public void setTenCL(String TenCL) {
+        this.TenCL = TenCL;
+    }
+
+    public String getMoTa() {
+        return MoTa;
     }
 
     public void setMoTa(String MoTa) {
         this.MoTa = MoTa;
     }
 
-    public void setMaGG(GiamGia MaGG) {
-        this.MaGG = MaGG;
+    public float getMucGG() {
+        return MucGG;
     }
 
-    public ChiTietSanPham(int MaCTSP, int SoLuong, float DonGia, SanPham MaSP, ChatLieuDeGiay MaCLDe, Size MaSize, MauSac MaMS, ChatLieuMatGiay MaCL, String MoTa) {
-        this.MaCTSP = MaCTSP;
-        this.SoLuong = SoLuong;
-        this.DonGia = DonGia;
-        this.MaSP = MaSP;
-        this.MaCLDe = MaCLDe;
-        this.MaSize = MaSize;
-        this.MaMS = MaMS;
-        this.MaCL = MaCL;
-        this.MoTa = MoTa;
+    public void setMucGG(float MucGG) {
+        this.MucGG = MucGG;
+    }
+
+    public String getTenSP() {
+        return tenSP;
+    }
+
+    public void setTenSP(String tenSP) {
+        this.tenSP = tenSP;
     }
 
 }
