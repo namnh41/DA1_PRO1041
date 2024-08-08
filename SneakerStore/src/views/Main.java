@@ -2,7 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package view;
+package views;
+
+import com.microsoft.sqlserver.jdbc.SQLServerException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -293,7 +297,12 @@ public class Main extends javax.swing.JFrame {
     }//GEN-LAST:event_btnhomeActionPerformed
 
     private void btnnhanvienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnnhanvienActionPerformed
-        // TODO add your handling code here:
+        try {
+            new JFrameNhanVien().setVisible(true);
+            dispose();
+        } catch (SQLServerException ex) {
+            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }//GEN-LAST:event_btnnhanvienActionPerformed
 
     private void btnexitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnexitActionPerformed
