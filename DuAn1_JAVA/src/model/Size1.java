@@ -1,9 +1,5 @@
 package model;
 
-/**
- *
- * @author ADMIN
- */
 public class Size1 {
 
     private int MaSize;

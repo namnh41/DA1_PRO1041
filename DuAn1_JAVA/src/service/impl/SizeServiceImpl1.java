@@ -5,10 +5,6 @@ import model.Size1;
 import repository.SizeRepository1;
 import service.SizeService1;
 
-/**
- *
- * @author ADMIN
- */
 public class SizeServiceImpl1 implements SizeService1{
     
     private final SizeRepository1 sizeRepository = new SizeRepository1();

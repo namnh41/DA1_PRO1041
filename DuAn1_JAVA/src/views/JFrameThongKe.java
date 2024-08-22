@@ -20,10 +20,6 @@ import model.chiTietSanPham;
 import model.hoaDon;
 import service.ThongKeHoaDonService;
 
-/**
- *
- * @author trung
- */
 public class JFrameThongKe extends javax.swing.JFrame {
 
     /**

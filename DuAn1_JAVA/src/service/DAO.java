@@ -4,10 +4,6 @@
  */
 package service;
 
-/**
- *
- * @author hoanh
- */
 public class DAO {
     
 }

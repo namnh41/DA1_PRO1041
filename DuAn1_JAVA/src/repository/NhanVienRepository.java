@@ -11,10 +11,6 @@ import java.util.List;
 import model.NhanVien;
 import utilities.JdbcHelper;
 
-/**
- *
- * @author trung
- */
 public class NhanVienRepository {
 
     private Connection connection;

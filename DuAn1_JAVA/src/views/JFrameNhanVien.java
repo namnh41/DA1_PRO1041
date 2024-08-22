@@ -9,6 +9,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -22,10 +23,6 @@ import repository.MsgBox;
 import repository.NhanVienRepository;
 import service.NhanVienService;
 
-/**
- *
- * @author trung
- */
 public class JFrameNhanVien extends javax.swing.JFrame {
 
     private DefaultTableModel dtm = new DefaultTableModel();
@@ -119,7 +116,8 @@ public class JFrameNhanVien extends javax.swing.JFrame {
         String hoTen = txtHoTen.getText().trim();
         String sdt = txtSDT.getText().trim();
         String email = txtEmail.getText().trim();
-        String ngayTao = txtNgayTao.getText().trim();
+        LocalDate ngayTaoDate = LocalDate.now();
+        String ngayTao = ngayTaoDate.toString();
 
         if (tenDangNhap.isEmpty() || matKhau.isEmpty() || hoTen.isEmpty() || sdt.isEmpty() || email.isEmpty() || ngayTao.isEmpty()) {
             JOptionPane.showMessageDialog(null, "Vui lòng nhập đầy đủ thông tin", "Lỗi", JOptionPane.ERROR_MESSAGE);
@@ -190,7 +188,8 @@ public class JFrameNhanVien extends javax.swing.JFrame {
         String hoTen = txtHoTen.getText().trim();
         String sdt = txtSDT.getText().trim();
         String email = txtEmail.getText().trim();
-        String ngayTao = txtNgayTao.getText().trim();
+        LocalDate ngayTaoDate = LocalDate.now();
+        String ngayTao = ngayTaoDate.toString();
 
         if (tenDangNhap.isEmpty() || matKhau.isEmpty() || hoTen.isEmpty() || sdt.isEmpty() || email.isEmpty() || ngayTao.isEmpty()) {
             JOptionPane.showMessageDialog(null, "Vui lòng nhập đầy đủ thông tin", "Lỗi", JOptionPane.ERROR_MESSAGE);
@@ -528,6 +527,9 @@ public class JFrameNhanVien extends javax.swing.JFrame {
 
         cboTrangThaiNV.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Đi làm", "Nghỉ làm" }));
 
+        txtNgayTao.setEditable(false);
+        txtNgayTao.setBackground(new java.awt.Color(204, 204, 204));
+
         jLabel12.setText("Chức vụ");
 
         jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -841,6 +843,14 @@ public class JFrameNhanVien extends javax.swing.JFrame {
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(JFrameNhanVien.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
         //</editor-fold>
         //</editor-fold>
         //</editor-fold>

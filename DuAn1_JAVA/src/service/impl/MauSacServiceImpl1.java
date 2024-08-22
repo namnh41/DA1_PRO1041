@@ -5,10 +5,6 @@ import model.MauSac1;
 import repository.MauSacRepository1;
 import service.MauSacService1;
 
-/**
- *
- * @author ADMIN
- */
 public class MauSacServiceImpl1 implements MauSacService1{
     private final MauSacRepository1 mauSacRepository = new MauSacRepository1();
 

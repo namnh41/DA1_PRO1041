@@ -5,10 +5,6 @@ import model.ChiTietSanPham1;
 import repository.ChiTietSPRepository1;
 import service.ChiTietSPService1;
 
-/**
- *
- * @author ADMIN
- */
 public class ChiTietSPServiceImpl1 implements ChiTietSPService1 {
 
     private final ChiTietSPRepository1 chiTietSPRepository = new ChiTietSPRepository1();

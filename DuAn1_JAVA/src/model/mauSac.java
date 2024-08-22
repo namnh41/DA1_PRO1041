@@ -1,9 +1,5 @@
 package model;
 
-/**
- *
- * @author ADMIN
- */
 public class mauSac {
     private int MaMS;
     private String TenMau;

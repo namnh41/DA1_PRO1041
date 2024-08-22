@@ -15,10 +15,6 @@ import java.util.List;
 import model.GiamGia;
 import utilities.JdbcHelper;
 
-/**
- *
- * @author trung
- */
 public class GiamGiaRepository {
 
     private Connection connection;
@@ -28,7 +24,7 @@ public class GiamGiaRepository {
     }
 
     public GiamGia getGiamGiaById(int id) {
-        String query = "SELECT * FROM Giam_Gia WHERE MaGG = ?";
+        String query = "SELECT * FROM Giam_Gia WHERE MaGG = ? where not MaGG = 10";
         try (PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setInt(1, id);
             ResultSet resultSet = statement.executeQuery();

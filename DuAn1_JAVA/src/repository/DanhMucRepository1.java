@@ -7,10 +7,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import utilities.JdbcHelper1;
 
-/**
- *
- * @author ADMIN
- */
 public class DanhMucRepository1 {
 
     public ArrayList<DanhMuc1> getAllDanhMuc() {

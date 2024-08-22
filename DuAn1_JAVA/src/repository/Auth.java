@@ -6,10 +6,6 @@ package repository;
 
 import model.NhanVien;
 
-/**
- *
- * @author trung
- */
 public class Auth {
     
     public static NhanVien User = null; 

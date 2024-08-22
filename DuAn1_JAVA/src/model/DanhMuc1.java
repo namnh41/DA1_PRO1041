@@ -1,9 +1,5 @@
 package model;
 
-/**
- *
- * @author ADMIN
- */
 public class DanhMuc1 {
     private int MaDM;
     private String TenDanhMuc;

@@ -15,6 +15,7 @@ import java.util.logging.Logger;
 import model.ChatLieuDeGiay1;
 import model.ChatLieuMatGiay1;
 import model.ChiTietSanPham1;
+import model.GiamGia;
 import model.GiamGia1;
 import model.Voucher;
 import model.hinhThucThanhToan;
@@ -230,7 +231,6 @@ public class banHangService {
 
     }
 
-    
     // get hóa đơn
     public ArrayList<hoaDon> getHoaDonCho(int trangThai) {
         ArrayList<hoaDon> listHDCho = new ArrayList<>();
@@ -265,9 +265,9 @@ public class banHangService {
         }
 
     }
-    
+
     // ?
-     public ArrayList<ChiTietSanPham1> getAllCTSP() {
+    public ArrayList<ChiTietSanPham1> getAllCTSP() {
         ArrayList listCTSP = new ArrayList();
         Connection cn = JdbcHelper1.getConnection();
         String sql = "SELECT * FROM CHI_TIET_SAN_PHAM\n"
@@ -344,7 +344,7 @@ public class banHangService {
                 hdct.setTenSP(rs.getString("TenSP"));
                 hdct.setSoLuong(rs.getInt("SoLuong"));
                 hdct.setDonGia(rs.getFloat("DonGia"));
-                hdct.setMucGiam(rs.getInt("MucGiam"));
+                hdct.setMucGiam(rs.getFloat("MucGiam"));
                 listHDCT.add(hdct);
             }
             return listHDCT;
@@ -354,7 +354,6 @@ public class banHangService {
         }
     }
 
-    
     // update hóa đơn chi tiết
     public boolean updateHDCT(int maHD, int maCTSP, float donGia, int soLuong) {
         String query = """
@@ -414,7 +413,6 @@ public class banHangService {
 
     }
 
-    
     // ?
     public boolean insertHDCT2(int maCTSP, int maHD, int soLuong, float donGia, int maGG) {
         String query = "insert into HOA_DON_CHI_TIET(MaCTSP, MaHD, SoLuong, DonGia,maGG)\n"
@@ -586,6 +584,43 @@ public class banHangService {
             e.printStackTrace();
         }
         return listVoucher;
+    }
+
+    public ArrayList getGiamGia() {
+        ArrayList<GiamGia> listGG = new ArrayList<>();
+        String query = "select * from GIAM_GIA";
+        try {
+            Connection conn = JdbcHelper.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                GiamGia gg = new GiamGia();
+                gg.setMaGG(rs.getInt("MaGG"));
+                gg.setTenMaGiam(rs.getString("TenGiamGia"));
+                gg.setNgayBatDau(rs.getDate("NgayBD"));
+                gg.setNgayKetThuc(rs.getDate("NgayKT"));
+                gg.setMucGiam(rs.getFloat("MucGiam"));
+                gg.setDonVi(rs.getBoolean("DonVi"));
+//                if (rs.getInt("TrangThai") == 0) {
+//                    kM.setTrangThai(" Không hoạt động");
+//                } else {
+//                    kM.setTrangThai("Đang hoạt động");
+//                }
+
+//                gg.setTrangThai(rs.getInt("TrangThai") == 0 ? "Không hoạt động" : "Đang hoạt động");
+//                if (rs.getInt("DonVi") == 0) {
+//                    kM.setDonVi("VNĐ");
+//                } else {
+//                    kM.setDonVi("%");
+//                }
+//                gg.setDonVi((rs.getBoolean("DonVi") == 0 ? "VND":"%"));
+//                gg.setDonVi(rs.getBoolean("DonVi") == 0 ? "VNĐ" : "%");
+                listGG.add(gg);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return listGG;
     }
 //    public void getGiamGia(int maCTSP){
 //        chiTietSanPham CTSP = new chiTietSanPham();
@@ -805,7 +840,7 @@ public class banHangService {
 
     // ?
     public List<hoaDon> ThongKeTheoKhoangThoiGian(String ngBD, String ngKT) {
-        List<hoaDon> listh= new ArrayList<>();
+        List<hoaDon> listh = new ArrayList<>();
         String SQL = """
                      select HOA_DON.MaHD , COUNT(HOA_DON_CHI_TIET.MaCTSP)as 'TongHangHoa',HOA_DON.TongTien
                       from HOA_DON_CHI_TIET join HOA_DON on HOA_DON_CHI_TIET.MaHD= HOA_DON.MaHD
@@ -815,8 +850,8 @@ public class banHangService {
         try {
             Connection conn = JdbcHelper.getConnection();
             PreparedStatement ps = conn.prepareStatement(SQL);
-            ps.setString(1,  ngBD);
-            ps.setString(2,  ngKT);
+            ps.setString(1, ngBD);
+            ps.setString(2, ngKT);
             ps.execute();
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
@@ -826,11 +861,11 @@ public class banHangService {
                 hd.setTongTien(rs.getDouble("TongTien"));
                 listh.add(hd);
             }
-                return listh;
+            return listh;
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
-        
+
     }
 }

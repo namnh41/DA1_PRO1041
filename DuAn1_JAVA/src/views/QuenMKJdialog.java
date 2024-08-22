@@ -9,11 +9,7 @@ import java.awt.Font;
 import repository.MsgBox;
 import repository.RandomSNN;
 import service.QuenMatKhauService;
-
-/**
- *
- * @author hoanh
- */
+    
 public class QuenMKJdialog extends javax.swing.JDialog {
 
     /**

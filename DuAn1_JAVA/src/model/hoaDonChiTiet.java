@@ -4,10 +4,6 @@
  */
 package model;
 
-/**
- *
- * @author hoanh
- */
 public class hoaDonChiTiet {
 
     private int MaHDCT;
@@ -17,19 +13,19 @@ public class hoaDonChiTiet {
     private int SoLuong;
     private float DonGia;
     private int MaKM;
-    private int mucGiam;
+    private Float mucGiam;
     private String GhiChu;
     private String tenSP;
 
-    public int getMucGiam() {
+    public Float getMucGiam() {
         return mucGiam;
     }
 
-    public void setMucGiam(int mucGiam) {
+    public void setMucGiam(Float mucGiam) {
         this.mucGiam = mucGiam;
     }
 
-    public hoaDonChiTiet(int mucGiam) {
+    public hoaDonChiTiet(Float mucGiam) {
         this.mucGiam = mucGiam;
     }
 

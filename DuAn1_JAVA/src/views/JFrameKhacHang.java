@@ -4,6 +4,7 @@
  */
 package views;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -83,12 +84,13 @@ public class JFrameKhacHang extends javax.swing.JFrame {
     //TẠO READFROM
     KhachHang readForm() {
         int ma;
-        String ten, sdt, ngayCN;
+        String ten, sdt;
         int trangthai;
+        LocalDate ngayCN = LocalDate.now();
+        String dateToString = ngayCN.toString();
 
         ten = txtTenKhachHang.getText().trim();
         sdt = txtSdt.getText().trim();
-        ngayCN = txtNgayCapNhat.getText().trim();
 
         if (rdKhachHangMoi.isSelected()) {
             trangthai = 0;
@@ -96,7 +98,7 @@ public class JFrameKhacHang extends javax.swing.JFrame {
             trangthai = 1;
         }
 
-        return new KhachHang(ten, sdt, ngayCN, trangthai);
+        return new KhachHang(ten, sdt, dateToString, trangthai);
     }
 
     @SuppressWarnings("unchecked")
@@ -240,7 +242,7 @@ public class JFrameKhacHang extends javax.swing.JFrame {
 
         jLabel3.setText("Mã thông tin khách hàng");
 
-        txtMaKhachHang.setEnabled(false);
+        txtMaKhachHang.setEditable(false);
 
         jLabel14.setText("Tên khách hàng");
 
@@ -248,10 +250,13 @@ public class JFrameKhacHang extends javax.swing.JFrame {
 
         jLabel16.setText("Ngày cập nhật");
 
+        txtNgayCapNhat.setBackground(new java.awt.Color(204, 204, 204));
+
         jLabel17.setText("Trạng thái");
 
         rdKhachHangMoi.setBackground(new java.awt.Color(255, 255, 204));
         buttonGroup1.add(rdKhachHangMoi);
+        rdKhachHangMoi.setSelected(true);
         rdKhachHangMoi.setText("Khách hàng mới");
 
         jpnCRUD3.setBackground(new java.awt.Color(255, 204, 204));
@@ -480,10 +485,10 @@ public class JFrameKhacHang extends javax.swing.JFrame {
         txtTenKhachHang.setText(tblKhachHang.getValueAt(row, 1).toString());
         txtSdt.setText(tblKhachHang.getValueAt(row, 2).toString());
         txtNgayCapNhat.setText(tblKhachHang.getValueAt(row, 3).toString());
-       
-        if ( tblKhachHang.getValueAt(row, 4).toString().endsWith("Khách hàng thân thiết")) {
-          
-              rdKhachHangThanThiet.setSelected(true);
+
+        if (tblKhachHang.getValueAt(row, 4).toString().endsWith("Khách hàng thân thiết")) {
+
+            rdKhachHangThanThiet.setSelected(true);
         } else {
             rdKhachHangMoi.setSelected(true);
         }
@@ -674,21 +679,21 @@ public class JFrameKhacHang extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Chưa nhập tên khách hàng");
             return false;
         }
-         soDienThoai = txtSdt.getText();
-         String regex = "^(0|\\+84)?((3[2-9])|(5[689])|(7[06-9])|(8[1-689])|(9[0-46-9]))[0-9]{7}$";
+        soDienThoai = txtSdt.getText();
+        String regex = "^(0|\\+84)?((3[2-9])|(5[689])|(7[06-9])|(8[1-689])|(9[0-46-9]))[0-9]{7}$";
 
         // Tạo Pattern từ regex
-       // Pattern pattern = Pattern.compile(regex);
+        // Pattern pattern = Pattern.compile(regex);
         if (!(soDienThoai.matches(regex))) {
             JOptionPane.showMessageDialog(this, "Số điện thoại chỉ chứa số");
             return false;
         }
-       
+
         if (soDienThoai.isEmpty() || soDienThoai.trim().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Chưa nhập số điện thoại, Sai dinh dang sdt");
             return false;
         }
-   
+
         if (!(soDienThoai.length() == 10)) {
             JOptionPane.showMessageDialog(this, "số điện thoại phải đủ 10 số");
             return false;
@@ -723,12 +728,13 @@ public class JFrameKhacHang extends javax.swing.JFrame {
             KhachHang kh = getKhachHang();
             ks.ThemKH(kh);
             clear();
+            JOptionPane.showMessageDialog(this, "Thêm khách hàng thành công");
             return;
-        } 
+        }
 
     }
-    
-    void clear(){
+
+    void clear() {
         txtMaKhachHang.setText("");
         txtTenKhachHang.setText("");
         txtSdt.setText("");

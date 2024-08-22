@@ -2,10 +2,6 @@ package model;
 
 import java.time.LocalDate;
 
-/**
- *
- * @author ADMIN
- */
 public class SanPham1 {
 
     private int MaSP;

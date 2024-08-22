@@ -7,10 +7,6 @@ package Interface;
 import java.util.List;
 
 
-/**
- *
- * @author trung
- */
 public interface NhanVienInterface <NhanVien123> {
     
     Integer insert (NhanVien123 nhanvien);

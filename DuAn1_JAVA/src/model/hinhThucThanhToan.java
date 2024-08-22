@@ -4,10 +4,6 @@
  */
 package model;
 
-/**
- *
- * @author hoanh
- */
 public class hinhThucThanhToan {
     private int maTT;
     private String hinhThucThanhToan;

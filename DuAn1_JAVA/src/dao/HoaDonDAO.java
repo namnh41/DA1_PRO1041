@@ -20,9 +20,14 @@ public class HoaDonDAO {
         try {
             ConnectDB.getInstance().connect();
             Connection con = ConnectDB.getCon();
+//            String sql = "SELECT HOA_DON.*, NHAN_VIEN.HoTen\n"
+//                    + "FROM HOA_DON\n"
+//                    + "JOIN NHAN_VIEN ON HOA_DON.MaNV = NHAN_VIEN.MaNV;\n"
+//                    + "ORDER BY HOA_DON.MaHD DESC;";
             String sql = "SELECT HOA_DON.*, NHAN_VIEN.HoTen\n"
-                    + "FROM HOA_DON\n"
-                    + "JOIN NHAN_VIEN ON HOA_DON.MaNV = NHAN_VIEN.MaNV;";
+                    + "                    FROM HOA_DON\n"
+                    + "                    JOIN NHAN_VIEN ON HOA_DON.MaNV = NHAN_VIEN.MaNV\n"
+                    + "					ORDER BY HOA_DON.NgayTao DESC";
 
             Statement statement = con.createStatement();
             ResultSet rs = statement.executeQuery(sql);

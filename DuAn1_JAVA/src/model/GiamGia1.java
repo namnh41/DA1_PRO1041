@@ -2,10 +2,6 @@ package model;
 
 import java.util.Date;
 
-/**
- *
- * @author ADMIN
- */
 public class GiamGia1 {
 
     private int MaGG;

@@ -1,9 +1,5 @@
 package model;
 
-/**
- *
- * @author ADMIN
- */
 public class ChatLieuDeGiay1 {
 
     private int MaCLDe;

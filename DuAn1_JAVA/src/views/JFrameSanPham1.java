@@ -311,6 +311,7 @@ public class JFrameSanPham1 extends javax.swing.JFrame {
         jLabel1.setText("Mã Sản Phẩm");
 
         txtMaSP.setEditable(false);
+        txtMaSP.setBackground(new java.awt.Color(204, 204, 204));
 
         jLabel3.setText("Tên Sản Phẩm");
 
@@ -321,8 +322,10 @@ public class JFrameSanPham1 extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 204));
 
         txtNgayCapNhat.setEditable(false);
+        txtNgayCapNhat.setBackground(new java.awt.Color(204, 204, 204));
 
         txtNgayNhap.setEditable(false);
+        txtNgayNhap.setBackground(new java.awt.Color(204, 204, 204));
 
         jLabel5.setText("Ngày Nhập");
 
@@ -537,7 +540,7 @@ public class JFrameSanPham1 extends javax.swing.JFrame {
                 .addGap(25, 25, 25)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 226, Short.MAX_VALUE))
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -553,6 +556,7 @@ public class JFrameSanPham1 extends javax.swing.JFrame {
         jLabel9.setText("Mã CTSP");
 
         txtMaCTSP.setEditable(false);
+        txtMaCTSP.setBackground(new java.awt.Color(204, 204, 204));
 
         txtSoLuong.setToolTipText("");
         txtSoLuong.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
@@ -960,6 +964,7 @@ public class JFrameSanPham1 extends javax.swing.JFrame {
         jPanel16.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Chi Tiết Thuộc Tính", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
 
         txtMaThuocTinh.setEditable(false);
+        txtMaThuocTinh.setBackground(new java.awt.Color(204, 204, 204));
 
         jLabel18.setText("Mã thuộc tính");
 

@@ -5,10 +5,6 @@ import model.DanhMuc1;
 import repository.DanhMucRepository1;
 import service.DanhMucService1;
 
-/**
- *
- * @author ADMIN
- */
 public class DanhMucServiceImpl1 implements DanhMucService1 {
 
     private final DanhMucRepository1 danhMucRepository = new DanhMucRepository1();

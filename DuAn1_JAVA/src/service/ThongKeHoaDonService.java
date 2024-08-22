@@ -327,7 +327,7 @@ public class ThongKeHoaDonService {
     }
 
     public void updateMaGGToNullByMaCTSP(int maCTSP) {
-        String query = "UPDATE CHI_TIET_SAN_PHAM SET MaGG = NULL WHERE MaCTSP = ?";
+        String query = "UPDATE CHI_TIET_SAN_PHAM SET MaGG = 10 WHERE MaCTSP = ?";
         Connection conn = null;
         try {
             conn = JdbcHelper.getConnection();

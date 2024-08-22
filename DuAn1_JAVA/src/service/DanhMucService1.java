@@ -3,10 +3,6 @@ package service;
 import java.util.ArrayList;
 import model.DanhMuc1;
 
-/**
- *
- * @author ADMIN
- */
 public interface DanhMucService1 {
 
     public ArrayList<DanhMuc1> getAllDanhMuc();

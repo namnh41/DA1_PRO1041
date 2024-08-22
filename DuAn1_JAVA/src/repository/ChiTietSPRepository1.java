@@ -14,10 +14,6 @@ import model.SanPham1;
 import model.Size1;
 import utilities.JdbcHelper1;
 
-/**
- *
- * @author ADMIN
- */
 public class ChiTietSPRepository1 {
 
     public ArrayList<ChiTietSanPham1> getAllCTSP() {

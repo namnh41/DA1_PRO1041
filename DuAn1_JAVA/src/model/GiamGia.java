@@ -6,10 +6,6 @@ package model;
 
 import java.util.Date;
 
-/**
- *
- * @author trung
- */
 public class GiamGia {
     private int maGG;
     private String tenMaGiam;

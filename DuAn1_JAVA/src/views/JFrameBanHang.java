@@ -258,6 +258,11 @@ public class JFrameBanHang extends javax.swing.JFrame {
 
         jLabel11.setText("SDT khách");
 
+        txtSDTKhach.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtSDTKhachActionPerformed(evt);
+            }
+        });
         txtSDTKhach.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtSDTKhachKeyReleased(evt);
@@ -318,7 +323,6 @@ public class JFrameBanHang extends javax.swing.JFrame {
 
         jLabel21.setText("Tiền thừa");
 
-        lblTienThua.setText(" ");
         lblTienThua.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(255, 0, 0)));
 
         btnTaoHD.setText("Tạo HD");
@@ -691,7 +695,7 @@ public class JFrameBanHang extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Tạo hóa đơn mới thất bại: \nSố Lượng hóa đơn chờ đạt giới hạn");
             return;
         }
-        
+
         insertHDCho();
         fillDSHDCho();
     }//GEN-LAST:event_btnTaoHDActionPerformed
@@ -759,8 +763,7 @@ public class JFrameBanHang extends javax.swing.JFrame {
     }//GEN-LAST:event_btnXoaActionPerformed
 
     private void btnHuyHDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHuyHDActionPerformed
-         huyHoaDon();
-        
+        huyHoaDon();
 
 // TODO add your handling code here:
     }//GEN-LAST:event_btnHuyHDActionPerformed
@@ -782,7 +785,7 @@ public class JFrameBanHang extends javax.swing.JFrame {
 
     private void btnThanhToanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThanhToanActionPerformed
         // TODO add your handling code here:
-            updateHoaDon(true,"Xác nhận thanh toán hóa đơn");
+        updateHoaDon(true, "Xác nhận thanh toán hóa đơn");
     }//GEN-LAST:event_btnThanhToanActionPerformed
 
     private void txtTienKhachDuaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTienKhachDuaKeyPressed
@@ -794,11 +797,32 @@ public class JFrameBanHang extends javax.swing.JFrame {
         // TODO add your handling code here:
         tinhtienThua();
     }//GEN-LAST:event_txtTienKhachDuaKeyReleased
-
+//
+//    String getSDTKH(String sdt) {
+//        String sdtKH = txtSDTKhach.getText();
+//        System.out.println("1    " + sdtKH);
+//        return sdtKH;
+//    }
+//
+//    void getSdtKH(){
+//        String sdtKH = txtSDTKhach.getText();
+//        System.out.println("2: " + sdtKH);
+//    }
+    
     private void btnThemKhachActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThemKhachActionPerformed
         // TODO add your handling code here:
+//        String sdt = txtSDTKhach.getText();
+//        getSDTKH(sdt);
+//        String sdtKH = txtSDTKhach.getText();
+//        System.out.println(txtSDTKhach.getText());
+//        getSdtKH();
+//        getSDTKH();
         new ThemKHNhanh(this, true).setVisible(true);
     }//GEN-LAST:event_btnThemKhachActionPerformed
+
+    private void txtSDTKhachActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSDTKhachActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSDTKhachActionPerformed
 
     /**
      * @param args the command line arguments
@@ -825,6 +849,7 @@ public class JFrameBanHang extends javax.swing.JFrame {
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(JFrameBanHang.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
@@ -989,7 +1014,7 @@ public class JFrameBanHang extends javax.swing.JFrame {
         int trangThai = 0;
         int maNV;
 
-                if (Auth.isLogin()) {
+        if (Auth.isLogin()) {
             JOptionPane.showMessageDialog(this, "Bạn chưa đăng nhập");
             return;
         }
@@ -1133,7 +1158,7 @@ public class JFrameBanHang extends javax.swing.JFrame {
         ArrayList<hoaDonChiTiet> listHDCT = bhService.getHDCT(maHD);
         int tongTien = 0;
         for (hoaDonChiTiet hdct : listHDCT) {
-            tongTien = (int) (tongTien + hdct.getSoLuong() * (hdct.getDonGia() - hdct.getMucGiam()));
+            tongTien = (int) (tongTien + hdct.getSoLuong() * (hdct.getDonGia() - (hdct.getDonGia() * (hdct.getMucGiam() / 100))));
         }
         return tongTien;
     }
@@ -1299,17 +1324,22 @@ public class JFrameBanHang extends javax.swing.JFrame {
 //            model.addRow(data);
 //        }
 //    }
-     void fillGioHang(int maHD) {
+    void fillGioHang(int maHD) {
         ArrayList<hoaDonChiTiet> listHDCT = (ArrayList<hoaDonChiTiet>) bhService.getHDCT(maHD);
         DefaultTableModel model = (DefaultTableModel) tblGioHang.getModel();
         model.setRowCount(0);
-
         for (hoaDonChiTiet hdct : listHDCT) {
             Object[] data = {
-                hdct.getMaCTSP(), hdct.getTenSP(), hdct.getSoLuong(), hdct.getDonGia(), hdct.getMucGiam(),
-                hdct.getSoLuong() * (hdct.getDonGia() - hdct.getMucGiam())
-            };
+                hdct.getMaCTSP(), hdct.getTenSP(), hdct.getSoLuong(),
+                //                String.format("%.0f", hdct.getDonGia()),
+                //                String.format("%.0f", hdct.getMucGiam()) + "%",
+                //                String.format("%.0f", hdct.getSoLuong() * (hdct.getDonGia() - (hdct.getDonGia() * (hdct.getMucGiam()/100))))
+                //                hdct.getSoLuong() * (hdct.getDonGia() - hdct.getMucGiam())
+                hdct.getDonGia(), hdct.getMucGiam() + "%",
+                hdct.getSoLuong() * (hdct.getDonGia() - (hdct.getDonGia() * (hdct.getMucGiam() / 100))),};
             model.addRow(data);
+//            System.out.println("giamGia: " +hdct.getSoLuong() + "  " +(hdct.getDonGia()+ "  " + (hdct.getMucGiam()/100)));
+            System.out.println("giamGia: " + hdct.getSoLuong() * (hdct.getDonGia() - (hdct.getDonGia() * (hdct.getMucGiam() / 100))));
         }
     }
 
@@ -1488,16 +1518,15 @@ public class JFrameBanHang extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Ban chua chon hoa don");
             return;
         }
-        
-        int choice = JOptionPane.showConfirmDialog(this, "Bạn có muốn hủy hóa đơn k!", "Sneaker-Store", JOptionPane.YES_NO_OPTION,ICONIFIED);
-        if(choice == 0){
-           int maHD = (int) tblHoaDon.getValueAt(row, 0);
-        deleteAllGH();
-        bhService.huyHoaDon(maHD);
 
-        fillDSHDCho();
+        int choice = JOptionPane.showConfirmDialog(this, "Bạn có muốn hủy hóa đơn k!", "Sneaker-Store", JOptionPane.YES_NO_OPTION, ICONIFIED);
+        if (choice == 0) {
+            int maHD = (int) tblHoaDon.getValueAt(row, 0);
+            deleteAllGH();
+            bhService.huyHoaDon(maHD);
+
+            fillDSHDCho();
         }
-        
 
     }
 
@@ -1527,8 +1556,7 @@ public class JFrameBanHang extends javax.swing.JFrame {
                     lblMucGiam.setText(km.getMucGiam() + " " + km.getDonVi());
                     tinhKhuyenMai(km.getDonVi(), km.getMucGiam());
                     return km;
-                } 
-                else {
+                } else {
                     txtTenVoucher.setText("Đã hết hạn");
                     lblMucGiam.setText("");
                     return null;
@@ -1804,4 +1832,5 @@ public class JFrameBanHang extends javax.swing.JFrame {
             }
         }
     }
+
 }

@@ -6,10 +6,6 @@ package model;
 
 import java.util.Date;
 
-/**
- *
- * @author hoanh
- */
 public class hoaDon {
 
     private int MaHD;

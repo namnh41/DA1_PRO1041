@@ -13,10 +13,6 @@ import repository.Auth;
 import repository.MsgBox;
 import service.NhanVienService;
 
-/**
- *
- * @author trung
- */
 public class JFrameLoginForm extends javax.swing.JFrame {
 
     private NhanVienService nhanVienService;

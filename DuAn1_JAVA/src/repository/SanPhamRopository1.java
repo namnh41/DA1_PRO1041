@@ -10,10 +10,6 @@ import model.ChiTietSanPham1;
 import model.DanhMuc1;
 import utilities.JdbcHelper1;
 
-/**
- *
- * @author ADMIN
- */
 public class SanPhamRopository1 {
 
     public ArrayList<SanPham1> getAllSanPham() {

@@ -8,10 +8,6 @@ package utilities;
 import java.awt.Component;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author MSI
- */
 public class Msgbox {
     public static void alert(Component p,String m){
         JOptionPane.showMessageDialog(p, m, "Hệ thống quản lý bán hàng", JOptionPane.INFORMATION_MESSAGE);

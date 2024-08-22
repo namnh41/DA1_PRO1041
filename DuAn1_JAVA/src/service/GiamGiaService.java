@@ -10,10 +10,6 @@ import java.util.List;
 import model.GiamGia;
 import repository.GiamGiaRepository;
 
-/**
- *
- * @author trung
- */
 public class GiamGiaService implements GiamGiaInterface<GiamGia>{
     private GiamGiaRepository giamGiaRepository;
 

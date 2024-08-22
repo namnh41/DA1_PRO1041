@@ -1,9 +1,5 @@
 package model;
 
-/**
- *
- * @author ADMIN
- */
 public class ChiTietSanPham1 {
 
     private int MaCTSP;

@@ -19,10 +19,6 @@ import model.GiamGia;
 import repository.GiamGiaRepository;
 import service.GiamGiaService;
 
-/**
- *
- * @author trung
- */
 public class JFrameGiamGia extends javax.swing.JFrame {
 
     private DefaultTableModel dtm = new DefaultTableModel();

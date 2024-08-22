@@ -10,10 +10,6 @@ import repository.RandomSNN;
 import repository.XEmail;
 import utilities.JdbcHelper;
 
-/**
- *
- * @author hoanh
- */
 public class QuenMatKhauService {
     RandomSNN random = new RandomSNN();
     

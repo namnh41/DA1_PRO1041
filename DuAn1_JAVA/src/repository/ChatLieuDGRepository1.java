@@ -12,10 +12,6 @@ import model.ChatLieuDeGiay1;
 import model.ChatLieuMatGiay1;
 import utilities.JdbcHelper1;
 
-/**
- *
- * @author ADMIN
- */
 public class ChatLieuDGRepository1 {
 
     // Chất liệu Đế giày

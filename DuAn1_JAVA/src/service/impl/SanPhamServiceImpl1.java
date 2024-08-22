@@ -9,10 +9,6 @@ import model.SanPham1;
 import repository.SanPhamRopository1;
 import service.SanPhamService1;
 
-/**
- *
- * @author ADMIN
- */
 public class SanPhamServiceImpl1 implements SanPhamService1 {
 
     public final SanPhamRopository1 sanPhamRopository = new SanPhamRopository1();

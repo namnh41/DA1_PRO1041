@@ -10,10 +10,6 @@ import java.util.List;
 import model.NhanVien;
 import repository.NhanVienRepository;
 
-/**
- *
- * @author trung
- */
 public class NhanVienService implements NhanVienInterface<NhanVien> {
 
     private NhanVienRepository nhanVienRepository;

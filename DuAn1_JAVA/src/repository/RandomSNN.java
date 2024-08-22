@@ -3,10 +3,6 @@ package repository;
 
 import java.security.SecureRandom;
 
-/**
- *
- * @author hoanh
- */
 public class RandomSNN {
 
     //az pham vi ky tu

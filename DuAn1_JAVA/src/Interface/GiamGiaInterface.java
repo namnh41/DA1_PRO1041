@@ -6,10 +6,7 @@ package Interface;
 
 import java.util.List;
 
-/**
- *
- * @author trung
- */
+
 public interface GiamGiaInterface <GiamGia123> {
     void insert (GiamGia123 giamGia);
     void update (GiamGia123 giamGia, String index);

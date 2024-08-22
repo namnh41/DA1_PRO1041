@@ -505,9 +505,11 @@ public void hienThiChiTietHoaDon(int maHD) {
                 hoaDonChiTiet.getTenMau(),
                 hoaDonChiTiet.getSoLuong(),
                 hoaDonChiTiet.getDonGia(),
-                hoaDonChiTiet.getTongTien(),
+//                hoaDonChiTiet.getTongTien(),
+                hoaDonChiTiet.getSoLuong() * hoaDonChiTiet.getDonGia(),
                 hoaDonChiTiet.getMucGiam(),
-                hoaDonChiTiet.getSoTienConLai()
+                hoaDonChiTiet.getSoLuong() *(hoaDonChiTiet.getDonGia() - (hoaDonChiTiet.getDonGia() * hoaDonChiTiet.getMucGiam()/100))
+//                hoaDonChiTiet.getSoTienConLai()
 
             };
             modelTable2.addRow(rowData);

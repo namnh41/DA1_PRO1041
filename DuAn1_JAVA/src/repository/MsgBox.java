@@ -7,10 +7,6 @@ package repository;
 import java.awt.Component;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author trung
- */
 public class MsgBox {
     
      public static void alert(Component parent, String message) {

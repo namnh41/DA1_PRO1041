@@ -9,10 +9,6 @@ import service.impl.SanPhamServiceImpl1;
 import service.DanhMucService1;
 import service.SanPhamService1;
 
-/**
- *
- * @author ADMIN
- */
 public class ValidateHelper {
 
     public static Boolean CheckNull(JTextField txt, String mss) {

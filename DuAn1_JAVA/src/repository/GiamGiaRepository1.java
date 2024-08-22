@@ -10,10 +10,6 @@ import java.util.logging.Logger;
 import model.GiamGia1;
 import utilities.JdbcHelper1;
 
-/**
- *
- * @author ADMIN
- */
 public class GiamGiaRepository1 {
 
     public ArrayList<GiamGia1> getAllGiamGia() {

@@ -6,10 +6,6 @@ package model;
 
 import java.util.logging.Logger;
 
-/**
- *
- * @author hoanh
- */
 public class size {
     private int maSize ;
     private int kichThuoc;

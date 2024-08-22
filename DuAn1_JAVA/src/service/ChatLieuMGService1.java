@@ -3,10 +3,6 @@ package service;
 import java.util.ArrayList;
 import model.ChatLieuMatGiay1;
 
-/**
- *
- * @author ADMIN
- */
 public interface ChatLieuMGService1 {
 
     public ArrayList<ChatLieuMatGiay1> getAllChatLieuMG();

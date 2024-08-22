@@ -21,10 +21,6 @@ import repository.GiamGiaRepository;
 import service.GiamGiaService;
 import service.ThongKeHoaDonService;
 
-/**
- *
- * @author trung
- */
 public class JFrameGiamGiaSanPham extends javax.swing.JFrame {
 
     /**

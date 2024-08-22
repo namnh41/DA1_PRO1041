@@ -14,10 +14,6 @@ import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 
-/**
- *
- * @author hoanh
- */
 public class XEmail {
 
     public void sendMail(String emailToAddress, String textMessage) {
@@ -33,7 +29,8 @@ public class XEmail {
             properties.put("mail.smtp.ssl.protocols", "TLSv1.2");
             properties.put("mail.smtp.ssl.trust", "*");
 
-            String username = "nguyenhainam2003@outlook.com";
+//            String username = "nguyenhainam2003@outlook.com";
+            String username = "namhainguyen4103@gmail.com";
             String password = "hainam2003";
 
             // Tạo đối tượng Session

@@ -7,10 +7,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import utilities.JdbcHelper1;
 
-/**
- *
- * @author ADMIN
- */
 public class SizeRepository1 {
 
     public ArrayList<Size1> getAllSize() {

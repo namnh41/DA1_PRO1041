@@ -10,10 +10,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import repository.Auth;
 
-/**
- *
- * @author trung
- */
 public class JFrameMain extends javax.swing.JFrame {
 
     /**

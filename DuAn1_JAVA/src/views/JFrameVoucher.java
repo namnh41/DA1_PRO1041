@@ -23,10 +23,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import model.Voucherq;
 
-/**
- *
- * @author quan
- */
 public class JFrameVoucher extends javax.swing.JFrame implements MouseListener {
 
     VoucherDAO voucherDAO = new VoucherDAO();

@@ -4,26 +4,23 @@
  */
 package model;
 
-/**
- *
- * @author hoanh
- */
 public class HoaDonChiTietq {
 
-  private int MaHDCT;
+    private int MaHDCT;
     private int MaCTSP;
     private int MaHD;
     private int SoLuong;
     private double DonGia;
     private String HoTenNV;
-     private String TenKH;
-      private String TenSP;
-       private String TenCLD;
-        private int Size;
-         private String TenMau;
-          private double MucGiam;
-           private double SoTienConLai;
-           private double TongTien;
+    private String TenKH;
+    private String TenSP;
+    private String TenCLD;
+    private String TenCLM;
+    private int Size;
+    private String TenMau;
+    private double MucGiam;
+    private double SoTienConLai;
+    private double TongTien;
 
     public HoaDonChiTietq() {
     }
@@ -44,6 +41,23 @@ public class HoaDonChiTietq {
         this.SoTienConLai = SoTienConLai;
         this.TongTien = TongTien;
     }
+
+    public HoaDonChiTietq(int MaHDCT, int MaCTSP, int MaHD, int SoLuong, double DonGia, String TenKH , String TenSP, String TenCLD, String TenCLM, int Size, String TenMau, double MucGiam) {
+        this.MaHDCT = MaHDCT;
+        this.MaCTSP = MaCTSP;
+        this.MaHD = MaHD;
+        this.SoLuong = SoLuong;
+        this.DonGia = DonGia;
+        this.TenKH = TenKH;
+        this.TenSP = TenSP;
+        this.TenCLD = TenCLD;
+        this.TenCLM = TenCLM;
+        this.Size = Size;
+        this.TenMau = TenMau;
+        this.MucGiam = MucGiam;
+    }
+    
+
 
     public int getMaHDCT() {
         return MaHDCT;
@@ -156,6 +170,5 @@ public class HoaDonChiTietq {
     public void setTongTien(double TongTien) {
         this.TongTien = TongTien;
     }
-           
-           
+
 }

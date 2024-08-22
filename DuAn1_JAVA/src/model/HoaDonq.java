@@ -4,10 +4,6 @@
  */
 package model;
 
-/**
- *
- * @author hoanh
- */
 public class HoaDonq {
 
     private int MaHD;

@@ -8,10 +8,6 @@ import repository.Auth;
 import repository.MsgBox;
 import service.QuenMatKhauService;
 
-/**
- *
- * @author hoanh
- */
 public class DoiMatKhauJdialog extends javax.swing.JDialog {
 
     /**

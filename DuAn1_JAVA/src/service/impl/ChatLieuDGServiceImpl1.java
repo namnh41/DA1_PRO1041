@@ -9,10 +9,6 @@ import model.ChatLieuDeGiay1;
 import repository.ChatLieuDGRepository1;
 import service.ChatLieuDGService1;
 
-/**
- *
- * @author ADMIN
- */
 public class ChatLieuDGServiceImpl1 implements ChatLieuDGService1{
     
     private final ChatLieuDGRepository1 chatLieuDGRepository = new ChatLieuDGRepository1();
